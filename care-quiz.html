@@ -55,7 +55,7 @@
 <div class="q qlast">
 <h3>Where should we send your summary?</h3>
 <p class="qhint">You'll see your results right away, and we'll email you a copy with your checklist.</p>
-<form name="care-quiz" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you-help" id="qform">
+<form name="care-quiz" method="POST" action="/thank-you-help" id="qform">
 <input type="hidden" name="subject" value="Care quiz completed">
 <input type="hidden" name="who"><input type="hidden" name="living"><input type="hidden" name="adls"><input type="hidden" name="memory"><input type="hidden" name="timing"><input type="hidden" name="budget"><input type="hidden" name="pay"><input type="hidden" name="other"><input type="hidden" name="zip"><input type="hidden" name="result">
 <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="landing_page">
@@ -107,8 +107,8 @@ document.getElementById('qform').addEventListener('submit',function(e){
  e.preventDefault();var f=this,res=result();
  Object.keys(ans).forEach(function(k){var el=f.querySelector('input[name="'+k+'"]');if(el)el.value=ans[k]});
  f.querySelector('input[name="result"]').value=res.r.t+(res.urgent?' (URGENT)':'');
- var body=new URLSearchParams(new FormData(f));body.append('form-name','care-quiz');
- fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).catch(function(){});
+ var body=new URLSearchParams(new FormData(f));body.append('form_name','care-quiz');
+ fetch('https://services.leadconnectorhq.com/hooks/miE94jFfym9NWJY0sXpd/webhook-trigger/d1a3a70b-7691-52de-8f2e-3e55091045eb',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).catch(function(){});
  try{gtag('event','generate_lead',{form_name:'care-quiz',result:res.r.t})}catch(e){}
  var h='<p class="eyebrow">Your results</p><h2>'+res.r.t+'</h2><p>'+res.r.d+'</p><div class="callout"><p><b>What it costs:</b> '+res.r.c+' <a href="/articles/assisted-living-cost-california">See costs for every type of care</a></p></div><h3>Your next steps</h3><ul class="ticks">'+res.x.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>';
  if(res.svc.length)h+='<p>You also mentioned <b>'+res.svc.join(', ')+'</b>. We can point you to trusted local help for that too. <a href="/get-help?need=Not%20sure%20yet&from=/care-quiz">Ask us</a></p>';
