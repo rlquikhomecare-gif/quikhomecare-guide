@@ -25,6 +25,13 @@
       var bot = form.querySelector('[name="bot-field"]');
       if (bot && bot.value) { e.preventDefault(); return; }
       fill(form);
+      var zipEl = form.querySelector('[name="zip"]'), consentEl = form.querySelector('[name="share_consent"]');
+      if (zipEl && window.qhcRoute) {
+        var r = form.querySelector('[name="route"]');
+        if (!r) { r = document.createElement("input"); r.type = "hidden"; r.name = "route"; form.appendChild(r); }
+        r.value = window.qhcRoute(zipEl.value, consentEl && consentEl.checked);
+        window.qhcRemember(r.value);
+      }
       form.action = hook; form.method = "POST"; form.target = frameName;
       var done = false;
       function go() { if (!done) { done = true; location.href = next; } }

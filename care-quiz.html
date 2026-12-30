@@ -107,12 +107,12 @@ document.getElementById('qform').addEventListener('submit',function(e){
  e.preventDefault();var f=this,res=result();
  Object.keys(ans).forEach(function(k){var el=f.querySelector('input[name="'+k+'"]');if(el)el.value=ans[k]});
  f.querySelector('input[name="result"]').value=res.r.t+(res.urgent?' (URGENT)':'');
- var body=new URLSearchParams(new FormData(f));body.append('form_name','care-quiz');
+ var body=new URLSearchParams(new FormData(f));body.append('form_name','care-quiz');var sc=f.querySelector('input[name="share_consent"]'),route=window.qhcRoute?qhcRoute(ans.zip,sc&&sc.checked):'';if(route){body.append('route',route);qhcRemember(route)}
  fetch('https://services.leadconnectorhq.com/hooks/miE94jFfym9NWJY0sXpd/webhook-trigger/d1a3a70b-7691-52de-8f2e-3e55091045eb',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).catch(function(){});
  try{gtag('event','generate_lead',{form_name:'care-quiz',result:res.r.t})}catch(e){}
  var h='<p class="eyebrow">Your results</p><h2>'+res.r.t+'</h2><p>'+res.r.d+'</p><div class="callout"><p><b>What it costs:</b> '+res.r.c+' <a href="/articles/assisted-living-cost-california">See costs for every type of care</a></p></div><h3>Your next steps</h3><ul class="ticks">'+res.x.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>';
  if(res.svc.length)h+='<p>You also mentioned <b>'+res.svc.join(', ')+'</b>. We can point you to trusted local help for that too. <a href="/get-help?need=Not%20sure%20yet&from=/care-quiz">Ask us</a></p>';
- h+='<div class="card" style="margin-top:22px"><h3 style="margin-top:0">'+(res.urgent?'Need help this week? Talk to someone now.':'Want help finding the right place?')+'</h3><p>A local placement specialist can find homes with openings that fit your needs and budget, free for families.</p><a class="btn" href="tel:+19496769004">Call 24/7: (949) 676-9004</a> <a class="btn ghost" href="/get-help?need=Finding%20a%20care%20home%20or%20community&from=/care-quiz">Request a call back</a></div><p class="form-note">General guidance, not a medical assessment. Talk with your loved one\'s doctor about care needs.</p>';
+ h+='<div class="card" style="margin-top:22px"><h3 style="margin-top:0">'+(res.urgent?'Need help this week? Talk to someone now.':'Want help finding the right place?')+'</h3><p>A local placement specialist can find homes with openings that fit your needs and budget, free for families.</p><a class="btn" href="/book-call">Pick a time for a free call</a> <a class="btn ghost" href="tel:+19496769004">Call 24/7: (949) 676-9004</a></div><p class="form-note">General guidance, not a medical assessment. Talk with your loved one\'s doctor about care needs.</p>';
  qs.forEach(function(q){q.style.display='none'});document.querySelector('.qbar').style.display='none';document.getElementById('qcount').style.display='none';
  var r=document.getElementById('qresult');r.innerHTML=h;r.hidden=false;r.scrollIntoView({behavior:'smooth'});
 });
@@ -121,6 +121,7 @@ document.getElementById('qform').addEventListener('submit',function(e){
 
 
 </main>
+<script src="/route.js"></script>
 <a class="callbar" href="tel:+19496769004">Call 24/7: (949) 676-9004</a>
 <footer><div class="wrap">
 <div class="cols">
