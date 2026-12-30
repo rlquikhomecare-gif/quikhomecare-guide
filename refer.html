@@ -33,7 +33,8 @@
 <div><label for="r-care">Likely care</label><select id="r-care" name="care_type"><option>Not sure</option><option>Assisted living</option><option>Board and care</option><option>Memory care</option><option>Care at home</option></select></div></div>
 <div class="row2"><div><label for="r-you">Your name</label><input id="r-you" type="text" name="referrer_name" autocomplete="name" required></div>
 <div><label for="r-org">Hospital or facility</label><input id="r-org" type="text" name="referrer_org" required></div></div>
-<label for="r-yph">Your phone or email, for the update (optional)</label><input id="r-yph" type="text" name="referrer_contact">
+<label for="r-yph">Your email, for today's update</label><input id="r-yph" type="email" name="referrer_contact" autocomplete="email" required>
+<label for="r-yph2">Your phone (optional)</label><input id="r-yph2" type="tel" name="other" autocomplete="tel">
 <label class="check"><input type="checkbox" name="family_consent" value="yes" required> <span>The family asked me to share their first name and phone number so a placement specialist can call them.</span></label>
 <button class="btn" type="submit">Send referral</button>
 <p class="form-note">Please don't include patient names, diagnoses, medications or record numbers. We'll ask the family directly. <a href="/disclosures">How we're paid and use information</a></p></form></div>
