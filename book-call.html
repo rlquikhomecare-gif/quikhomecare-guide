@@ -19,7 +19,7 @@
 <section class="article"><div class="wrap narrow" style="text-align:center">
 <p class="eyebrow">Free call</p>
 <h1>Pick a time for your free call</h1>
-<p class="dek" id="bk-who">Choose a time that works for you. You'll get an email confirming who will call and when.</p>
+<p class="dek" id="bk-who">Pick a time that works for you. We'll get back to you as soon as possible with a confirmation and the name of the specialist who will call you.</p>
 <div id="bk-zip" hidden style="margin:22px auto;max-width:360px;text-align:left">
 <label for="bk-zip-in">What ZIP code should care be near?</label>
 <input id="bk-zip-in" type="text" inputmode="numeric" maxlength="5" placeholder="For example, 95608">
@@ -35,8 +35,8 @@
 <script>(function(){
  function show(a){var b=window.qhcBooking[a]||window.qhcBooking.ca;
   document.getElementById('bk-zip').hidden=true;
-  document.getElementById('bk-who').textContent=b.who.charAt(0).toUpperCase()+b.who.slice(1)+' will call you at the time you pick. You\'ll get an email confirming the time right away.';
-  var f=document.createElement('iframe');f.src=b.url;f.title='Pick a time with '+b.short;f.scrolling='no';f.style.cssText='width:100%;border:none;overflow:hidden;min-height:900px';f.id=b.url.split('/').pop()+'_booking';
+  
+  var f=document.createElement('iframe');f.src=b.url;f.title='Pick a time for your free call';f.scrolling='no';f.style.cssText='width:100%;border:none;overflow:hidden;min-height:900px';f.id=b.url.split('/').pop()+'_booking';
   var c=document.getElementById('bk-cal');c.innerHTML='';c.appendChild(f);
   var sc=document.createElement('script');sc.src='https://link.msgsndr.com/js/form_embed.js';sc.async=true;document.body.appendChild(sc);
   try{gtag('event','booking_view',{area:a})}catch(e){}}
