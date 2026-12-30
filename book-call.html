@@ -34,7 +34,7 @@
 <script src="/route.js"></script>
 <script>(function(){
  function show(a){var b=window.qhcBooking[a]||window.qhcBooking.ca;
-  document.getElementById('bk-zip').hidden=true;
+  document.getElementById('bk-zip').hidden=true;window.qhcPhones&&qhcPhones(a);
   
   var f=document.createElement('iframe');f.src=b.url;f.title='Pick a time for your free call';f.scrolling='no';f.style.cssText='width:100%;border:none;overflow:hidden;min-height:900px';f.id=b.url.split('/').pop()+'_booking';
   var c=document.getElementById('bk-cal');c.innerHTML='';c.appendChild(f);

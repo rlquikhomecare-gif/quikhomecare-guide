@@ -13,3 +13,24 @@
   };
   window.qhcRemember = function (route) { try { sessionStorage.setItem("qhc_route", route); } catch (e) {} };
 })();
+
+/* One phone number per family: Sacramento-area families see the Sacramento line (279) 300-3551,
+   everyone else the main line (949) 676-9004. Area comes from <body data-area>, ?a= or the stored route. */
+(function () {
+  var NUM = { sac: ["+12793003551", "(279) 300-3551"], ca: ["+19496769004", "(949) 676-9004"] };
+  window.qhcPhones = function (area) {
+    var to = NUM[area], from = NUM[area === "sac" ? "ca" : "sac"]; if (!to) return;
+    document.querySelectorAll('a[href="tel:' + from[0] + '"]').forEach(function (a) {
+      a.href = "tel:" + to[0];
+      a.childNodes.forEach(function (n) { if (n.nodeType === 3) n.nodeValue = n.nodeValue.split(from[1]).join(to[1]); });
+      if (a.textContent.indexOf(from[1]) > -1) a.textContent = a.textContent.split(from[1]).join(to[1]);
+    });
+  };
+  function run() {
+    var a = document.body.getAttribute("data-area");
+    if (!a) { var q = new URLSearchParams(location.search).get("a"); if (q === "sac" || q === "ca") a = q; }
+    if (!a) { var r = ""; try { r = sessionStorage.getItem("qhc_route") || ""; } catch (e) {} a = /sac$/.test(r) ? "sac" : (/ca$/.test(r) ? "ca" : ""); }
+    if (a) window.qhcPhones(a);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();

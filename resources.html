@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/style.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQDE07V80Q"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YQDE07V80Q');document.addEventListener('submit',function(e){try{gtag('event','generate_lead',{form_name:e.target.getAttribute('name')||''})}catch(x){}},true);document.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('a.rec');if(r){try{gtag('event','rec_click',{service:r.getAttribute('data-service'),from_page:location.pathname})}catch(x){}}var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a){try{gtag('event','phone_call_click',{link_url:a.getAttribute('href')})}catch(x){}}},true);</script></head>
-<body>
+<body data-area="sac">
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><img class="qlogo" src="/img/logo.png" alt="Quikhomecare"><span><b>Senior Transition Guide</b><small>California Edition</small></span></a>
 <button class="menu" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">Menu</button>
@@ -92,6 +92,7 @@
 </div>
 <p class="fine">© Quikhomecare. Talk to us 24/7: <a href="tel:+19496769004">(949) 676-9004</a>. Listings are not endorsements, and sponsored listings are always labeled. This site offers general information, not medical, legal or financial advice. We share your information with a business only when you ask us to, and that business may pay us a fee. In an emergency, call 911.</p>
 </div></footer>
+<script src="/route.js"></script>
 <script>(function(){try{var q=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','utm_content'],s={};try{s=JSON.parse(sessionStorage.getItem('stg_utm')||'{}')}catch(e){}k.forEach(function(x){if(q.get(x))s[x]=q.get(x)});if(!s.landing_page)s.landing_page=location.pathname;try{sessionStorage.setItem('stg_utm',JSON.stringify(s))}catch(e){}document.querySelectorAll('form').forEach(function(f){Object.keys(s).forEach(function(x){var i=f.querySelector('input[name="'+x+'"]');if(i)i.value=s[x]})})}catch(e){}})();</script>
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6adbe6209f0ad5b6ad0a6738"></script>
 </body></html>
