@@ -33,16 +33,17 @@
 .ty .inbox{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-size:15px;margin:16px 0 0}
 .ty .help{padding:40px 0 64px}
 .ty .help .card{padding:0;display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden}
-.ty .help .l{padding:40px}
+.ty .help .l{padding:40px;display:flex;flex-direction:column;justify-content:center}
 .ty .help .l h2{font-size:clamp(26px,3vw,32px)}
 .ty .help .l p{color:var(--soft)}
 .ty .help .l p:last-child{margin:0}
-.ty .help .r{background:var(--green);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
+.ty .help .r{background:linear-gradient(180deg,rgba(31,58,87,.38) 0%,rgba(31,58,87,.45) 30%,rgba(22,33,46,.85) 58%,rgba(22,33,46,.95) 100%),url(/img/care-specialist-call.jpg) center 12%/cover no-repeat var(--green);color:#fff;padding:32px 40px;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:16px}
+.ty .help .r h3{color:#fff;font-size:24px;margin:0;text-shadow:0 1px 8px rgba(0,0,0,.25)}
 .ty .help .r .lbl{font:800 13px 'Nunito Sans';letter-spacing:.14em;text-transform:uppercase;color:#C9D6E4;margin:0}
 .ty .help .r .call{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--green) !important;text-decoration:none;font:800 18px 'Nunito Sans';padding:14px 22px;border-radius:10px}
 .ty .help .r .call:hover{background:var(--sage)}
 .ty .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.ty .chips li{font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff}
+.ty .chips li{font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(4px);color:#fff}
 .ty .faq{background:var(--sand);padding:64px 0}
 .ty .faq h2{text-align:center;margin-bottom:24px}
 .ty .faq .list{max-width:680px;margin:0 auto;display:grid;gap:12px}
@@ -60,6 +61,7 @@
  .ty .dl{flex-direction:column;text-align:center}
  .ty .help .card{grid-template-columns:1fr}
  .ty .help .l,.ty .help .r{padding:28px}
+ .ty .help .r{min-height:420px;padding:28px}
  .ty .help{padding:28px 0 44px}
  .ty .faq,.ty .trust{padding:44px 0}
 }
@@ -90,6 +92,7 @@
 </div>
 <div class="r">
 <p class="lbl">Answered 24/7</p>
+<h3>Talk to a care specialist now</h3>
 <a class="call" href="tel:+19496769004"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.04 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(949) 676-9004</span></a>
 <ul class="chips" aria-label="Languages"><li>English</li><li>Spanish</li><li>Russian</li><li>Romanian</li></ul>
 </div>
