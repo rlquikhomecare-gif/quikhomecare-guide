@@ -166,3 +166,26 @@ footer .fine{border-top:1px solid rgba(255,255,255,.14);padding-top:20px;font-si
 .cta-r .chips li{margin:0}
 .cta-r .chips li::before{content:none}
 @media (max-width:760px){.cta-r.solo{display:none}}
+/* Phone numbers never wrap; contact info stands out (Ryan, Dec 30, 2026) */
+a[href^="tel:"]{white-space:nowrap}
+.callnav{font-size:17px!important}
+@media (min-width:861px) and (max-width:1260px){nav{gap:14px}nav a{font-size:15px}.callnav{font-size:16px!important}}
+/* Shared blocks (DESIGN.md) */
+.photo{border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(31,42,39,.04),0 8px 24px rgba(31,42,39,.06)}
+.photo img{display:block;width:100%;height:auto}
+.numcards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:24px}
+.numcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(31,42,39,.04),0 8px 24px rgba(31,42,39,.06)}
+.numcard .n{width:32px;height:32px;border-radius:50%;background:var(--sage);color:var(--green);display:grid;place-items:center;font:800 15px 'Nunito Sans';margin-bottom:12px}
+.numcard b{display:block;font:700 16px/1.35 Domine,Georgia,serif}
+.faq-list{max-width:680px;margin:0 auto;display:grid;gap:12px}
+.faq-list details{padding:0}
+.faq-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-weight:800;font-size:17px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);transition:transform .2s;margin-top:-4px}
+.faq-list details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.faq-list details p{margin:0;padding:0 24px 20px;color:var(--soft)}
+.trustline{text-align:center}
+.trustline .badge{width:64px;height:64px;border-radius:50%;background:var(--sage);display:grid;place-items:center;margin:0 auto 16px}
+.trustline h2{font-size:clamp(24px,3vw,30px);max-width:560px;margin:0 auto 12px}
+.trustline p{color:var(--soft);max-width:560px;margin:0 auto}
+@media (max-width:1000px){.numcards{grid-template-columns:repeat(2,1fr)}}

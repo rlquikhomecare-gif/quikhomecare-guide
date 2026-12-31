@@ -10,6 +10,11 @@ Ryan approved this on Dec 30, 2026. The reference page is `/thank-you` (thank-yo
 - Helpful first, never a hard sell. Hope, not fear.
 - No dashes. Never the word "AI" (the chat's "automated assistant" disclosure is the exception).
 
+## Contact info (Ryan, Dec 30, 2026)
+- A phone number never wraps or gets cut off. style.css sets `a[href^="tel:"]{white-space:nowrap}`, so always put numbers in tel: links.
+- The contact info is what families are drawn to: bold and easy to see. Use the photo call panel, the bold call button in the menu and the gold call bar on mobile. Never put the number in a plain gray box or in small text.
+- Shared classes in style.css: `.cta` / `.cta-l` / `.cta-r` (photo call card), `.faq-list` (FAQ cards), `.numcards` (numbered section cards), `.photo` (rounded photo), `.trustline`, `.res-cards`.
+
 ## Layout and spacing
 - Use the colors in style.css: ink #1F2A27, navy --green #1F3A57, dark navy #16212E, cream background #FBF8F3, sand #F3ECE1, sage #E9EEF4, gold accent #A97A1C.
 - Fonts: Domine for headings, Nunito Sans for body text.
