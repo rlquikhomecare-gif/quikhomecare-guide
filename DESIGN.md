@@ -13,6 +13,7 @@ Ryan approved this on Dec 30, 2026. The reference page is `/thank-you` (thank-yo
 ## Contact info (Ryan, Dec 30, 2026)
 - A phone number never wraps or gets cut off. style.css sets `a[href^="tel:"]{white-space:nowrap}`, so always put numbers in tel: links.
 - The contact info is what families are drawn to: bold and easy to see. Use the photo call panel, the bold call button in the menu and the gold call bar on mobile. Never put the number in a plain gray box or in small text.
+- After any change to style.css, bump the `?v=` on every page's stylesheet link (currently `?v=20261230b`) so browsers load it right away.
 - Shared classes in style.css: `.cta` / `.cta-l` / `.cta-r` (photo call card), `.faq-list` (FAQ cards), `.numcards` (numbered section cards), `.photo` (rounded photo), `.trustline`, `.res-cards`.
 
 ## Layout and spacing
