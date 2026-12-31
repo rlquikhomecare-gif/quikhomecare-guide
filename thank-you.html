@@ -15,28 +15,98 @@
 <button class="menu" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">Menu</button>
 <nav id="nav"><a href="/resources">Resources</a><a href="/articles">Articles</a><a href="/checklist">Free Checklist</a><a href="/agencies">For Partners</a><a class="callnav" href="tel:+19496769004">Call 24/7: (949) 676-9004</a><a class="btn small" href="/get-help">Get Help</a></nav>
 </div></header>
-<main>
-<section class="article"><div class="wrap narrow" style="text-align:center">
+<main class="ty">
+<style>
+.ty{--r:16px}
+.ty .hero{padding:64px 0 40px;text-align:center}
+.ty .badge{width:64px;height:64px;border-radius:50%;background:var(--sage);display:grid;place-items:center;margin:0 auto 20px}
+.ty .hero h1{font-size:clamp(30px,4.2vw,46px);max-width:720px;margin:0 auto 16px}
+.ty .hero .dek{font-size:20px;color:var(--soft);max-width:600px;margin:0 auto}
+.ty .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(31,42,39,.04),0 8px 24px rgba(31,42,39,.06)}
+.ty .dl{max-width:680px;margin:0 auto;padding:24px;display:flex;align-items:center;gap:20px;text-align:left}
+.ty .dl .ico{flex:none;width:56px;height:56px;border-radius:12px;background:var(--sand);display:grid;place-items:center}
+.ty .dl .txt{flex:1;min-width:0}
+.ty .dl b{display:block;font:700 18px/1.3 Domine,Georgia,serif}
+.ty .dl span{color:var(--mute);font-size:15px}
+.ty .dl .acts{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.ty .dl .acts a:last-child{font-size:15px}
+.ty .inbox{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-size:15px;margin:16px 0 0}
+.ty .help{padding:40px 0 64px}
+.ty .help .card{padding:0;display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden}
+.ty .help .l{padding:40px}
+.ty .help .l h2{font-size:clamp(26px,3vw,32px)}
+.ty .help .l p{color:var(--soft)}
+.ty .help .l p:last-child{margin:0}
+.ty .help .r{background:var(--green);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
+.ty .help .r .lbl{font:800 13px 'Nunito Sans';letter-spacing:.14em;text-transform:uppercase;color:#C9D6E4;margin:0}
+.ty .help .r .call{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--green) !important;text-decoration:none;font:800 18px 'Nunito Sans';padding:14px 22px;border-radius:10px}
+.ty .help .r .call:hover{background:var(--sage)}
+.ty .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ty .chips li{font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff}
+.ty .faq{background:var(--sand);padding:64px 0}
+.ty .faq h2{text-align:center;margin-bottom:24px}
+.ty .faq .list{max-width:680px;margin:0 auto;display:grid;gap:12px}
+.ty .faq details{padding:0}
+.ty .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-weight:800;font-size:17px}
+.ty .faq summary::-webkit-details-marker{display:none}
+.ty .faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);transition:transform .2s;margin-top:-4px}
+.ty .faq details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.ty .faq details p{margin:0;padding:0 24px 20px;color:var(--soft)}
+.ty .trust{padding:64px 0;text-align:center}
+.ty .trust h2{font-size:clamp(24px,3vw,30px);max-width:560px;margin:16px auto 12px}
+.ty .trust p{color:var(--soft);max-width:560px;margin:0 auto}
+@media (max-width:760px){
+ .ty .hero{padding:44px 0 28px}
+ .ty .dl{flex-direction:column;text-align:center}
+ .ty .help .card{grid-template-columns:1fr}
+ .ty .help .l,.ty .help .r{padding:28px}
+ .ty .help{padding:28px 0 44px}
+ .ty .faq,.ty .trust{padding:44px 0}
+}
+</style>
+
+<section class="hero"><div class="wrap">
+<div class="badge" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F3A57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
 <p class="eyebrow">You're in</p>
 <h1>You've taken the first step. We're here to help with the next one.</h1>
 <p class="dek">Finding the right care for someone you love doesn't have to be something you figure out alone.</p>
-<p><a class="btn" href="/senior-transition-checklist.pdf" download>Download the checklist (PDF)</a></p>
-<p><a href="/checklist-full">Or read it online</a></p>
-<p class="form-note">A copy of your checklist is on its way to your inbox.</p>
-<h2 style="margin-top:34px">Need help finding care?</h2>
+</div></section>
+
+<section><div class="wrap">
+<div class="card dl">
+<div class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A97A1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div>
+<div class="txt"><b>The Senior Transition Checklist</b><span>Free PDF · Start with section 1, about ten minutes</span></div>
+<div class="acts"><a class="btn" href="/senior-transition-checklist.pdf" download>Download (PDF)</a><a href="/checklist-full">Or read it online</a></div>
+</div>
+<p class="inbox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>A copy of your checklist is on its way to your inbox.</p>
+</div></section>
+
+<section class="help"><div class="wrap">
+<div class="card">
+<div class="l">
+<h2>Need help finding care?</h2>
 <p>You don't have to call facility after facility or figure everything out on your own.</p>
 <p>Our senior care specialists can help you understand your options, find appropriate care, and navigate the next steps.</p>
-<p><a class="btn ghost" href="tel:+19496769004">Call 24/7: (949) 676-9004</a></p>
-<p class="form-note">English · Spanish · Russian · Romanian</p>
+</div>
+<div class="r">
+<p class="lbl">Answered 24/7</p>
+<a class="call" href="tel:+19496769004"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.04 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(949) 676-9004</span></a>
+<ul class="chips" aria-label="Languages"><li>English</li><li>Spanish</li><li>Russian</li><li>Romanian</li></ul>
+</div>
+</div>
 </div></section>
-<section class="block alt"><div class="wrap narrow">
-<h2 style="text-align:center">Questions families ask</h2>
-<div style="max-width:620px;margin:18px auto 0">
-<details style="margin:0;padding:14px 0;border-bottom:1px solid #e5ded2"><summary style="cursor:pointer;font-weight:700">How much does assisted living cost in California?</summary><p style="margin:10px 0 0">Costs vary by region and level of care. <a href="/articles/assisted-living-cost-california">See typical costs and what's included</a>.</p></details>
-<details style="margin:0;padding:14px 0;border-bottom:1px solid #e5ded2"><summary style="cursor:pointer;font-weight:700">What's the difference between assisted living and memory care?</summary><p style="margin:10px 0 0">Memory care adds trained staff and a secure setting for people living with dementia. <a href="/articles/care-options-explained">Compare the care options</a>.</p></details>
-<details style="margin:0;padding:14px 0;border-bottom:1px solid #e5ded2"><summary style="cursor:pointer;font-weight:700">How do I find a facility with availability?</summary><p style="margin:10px 0 0">We check openings for you, so you don't have to call around. <a href="/get-help?need=Finding%20a%20care%20home%20or%20community&amp;from=/thank-you">Tell us what you're looking for</a>.</p></details>
-</div></div></section>
-<section class="block"><div class="wrap narrow" style="text-align:center">
+
+<section class="faq"><div class="wrap">
+<h2>Questions families ask</h2>
+<div class="list">
+<details class="card"><summary>How much does assisted living cost in California?</summary><p>Costs vary by region and level of care. <a href="/articles/assisted-living-cost-california">See typical costs and what's included</a>.</p></details>
+<details class="card"><summary>What's the difference between assisted living and memory care?</summary><p>Memory care adds trained staff and a secure setting for people living with dementia. <a href="/articles/care-options-explained">Compare the care options</a>.</p></details>
+<details class="card"><summary>How do I find a facility with availability?</summary><p>We check openings for you, so you don't have to call around. <a href="/get-help?need=Finding%20a%20care%20home%20or%20community&amp;from=/thank-you">Tell us what you're looking for</a>.</p></details>
+</div>
+</div></section>
+
+<section class="trust"><div class="wrap">
+<div class="badge" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F3A57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
 <h2>You don't have to navigate senior care alone.</h2>
 <p>We help families understand their options, connect with appropriate senior living communities, and make more informed decisions.</p>
 </div></section>

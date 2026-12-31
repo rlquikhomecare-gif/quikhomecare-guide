@@ -22,8 +22,8 @@
     var to = NUM[area], from = NUM[area === "sac" ? "ca" : "sac"]; if (!to) return;
     document.querySelectorAll('a[href="tel:' + from[0] + '"]').forEach(function (a) {
       a.href = "tel:" + to[0];
-      a.childNodes.forEach(function (n) { if (n.nodeType === 3) n.nodeValue = n.nodeValue.split(from[1]).join(to[1]); });
-      if (a.textContent.indexOf(from[1]) > -1) a.textContent = a.textContent.split(from[1]).join(to[1]);
+      var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) n.nodeValue = n.nodeValue.split(from[1]).join(to[1]);
     });
   };
   function run() {
